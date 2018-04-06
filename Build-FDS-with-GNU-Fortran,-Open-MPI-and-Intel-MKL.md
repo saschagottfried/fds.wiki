@@ -14,6 +14,8 @@ After selecting
 - Cluster library: BLACS
 - MPI library: Open MPI
 
+Linking dynamically was recommended by: [Princeton Research computing](https://www.princeton.edu/researchcomputing/faq/how-to-build-using-intel-mkl/)
+
 ```
  -L${MKLROOT}/lib/intel64 -Wl,--no-as-needed -lmkl_gf_ilp64 -lmkl_gnu_thread -lmkl_core -lmkl_blacs_openmpi_ilp64 -lgomp -lpthread -lm -ldl
 ```
