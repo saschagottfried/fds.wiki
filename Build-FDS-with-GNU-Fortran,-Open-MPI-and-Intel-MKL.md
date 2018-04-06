@@ -18,7 +18,7 @@ After selecting
  -L${MKLROOT}/lib/intel64 -Wl,--no-as-needed -lmkl_gf_ilp64 -lmkl_gnu_thread -lmkl_core -lmkl_blacs_openmpi_ilp64 -lgomp -lpthread -lm -ldl
 ```
 
-Linker line
+snippet from FDS build: Full Linker line
 
 ````
 mpifort -m64 -O2 -std=f2008 -ffpe-summary=none -cpp -DGITHASH_PP=\"-\" -DGITDATE_PP=\""\"" -DBUILDDATE_PP=\""Apr 05, 2018  21:48:34\"" -DCOMPVER_PP=\"\" -DWITH_MKL -I/opt/intel/compilers_and_libraries_2017.5.239/linux/mkl/include -fopenmp -o fds_mpi_gnu_linux_64 prec.o cons.o devc.o data.o type.o mesh.o func.o smvv.o irad.o turb.o soot.o ieva.o pois.o scrc.o radi.o evac.o gsmv.o geom.o part.o vege.o ctrl.o samr.o dump.o hvac.o mass.o read.o wall.o fire.o divg.o velo.o pres.o init.o main.o -L/opt/intel/compilers_and_libraries_2017.5.239/linux/mkl/lib/intel64 -Wl,--no-as-needed -lmkl_gf_ilp64 -lmkl_gnu_thread -lmkl_core -lmkl_blacs_openmpi_ilp64 -lgomp -lpthread -lm -ldl
@@ -26,8 +26,12 @@ mpifort -m64 -O2 -std=f2008 -ffpe-summary=none -cpp -DGITHASH_PP=\"-\" -DGITDATE
 
 Linking dynamically reduces size significantly to 11MB.
 
+````
 vagrant@ubuntu-14:/vagrant/Build/mpi_gnu_linux_64$ ls -lah fds_mpi_gnu_linux_64
 -rwxrwxr-x 1 vagrant vagrant 11M Apr  5 21:49 fds_mpi_gnu_linux_64
+````
+
+Show shared libraries dependencies:
 
 ```
 vagrant@ubuntu-14:/vagrant/Build/mpi_gnu_linux_64$ ldd fds_mpi_gnu_linux_64
@@ -69,22 +73,22 @@ STOP: FDS was improperly set-up (CHID: duct_flow_glmat)
 
 Obviously we missed to set up Fortran 95 interface `BLAS95`. This changed the linker line to:
 
-`````bash
+````bash
  ${F95ROOT}/lib/intel64/libmkl_blas95_ilp64.a -L${MKLROOT}/lib/intel64 -Wl,--no-as-needed -lmkl_gf_ilp64 -lmkl_gnu_thread -lmkl_core -lmkl_blacs_openmpi_ilp64 -lgomp -lpthread -lm -ldl
 ````
 
-Linker line
+FDS Build: Linker line
 
 ````bash
 mpifort -m64 -O2 -std=f2008 -ffpe-summary=none -cpp -DGITHASH_PP=\"-\" -DGITDATE_PP=\""\"" -DBUILDDATE_PP=\""Apr 05, 2018  22:08:23\"" -DCOMPVER_PP=\"\" -DWITH_MKL -I/opt/intel/compilers_and_libraries_2017.5.239/linux/mkl/include -fopenmp -o fds_mpi_gnu_linux_64 prec.o cons.o devc.o data.o type.o mesh.o func.o smvv.o irad.o turb.o soot.o ieva.o pois.o scrc.o radi.o evac.o gsmv.o geom.o part.o vege.o ctrl.o samr.o dump.o hvac.o mass.o read.o wall.o fire.o divg.o velo.o pres.o init.o main.o /lib/intel64/libmkl_blas95_ilp64.a -L/opt/intel/compilers_and_libraries_2017.5.239/linux/mkl/lib/intel64 -Wl,--no-as-needed -lmkl_gf_ilp64 -lmkl_gnu_thread -lmkl_core -lmkl_blacs_openmpi_ilp64 -lgomp -lpthread -lm -ldl
 gfortran-7: error: /lib/intel64/libmkl_blas95_ilp64.a: No such file or directory
 ````
 
-We fix the linker line to:
+We replace ${F95ROOT}with ${MKLROOT}:
 
-`````bash
+````bash
  ${MKLROOT}/lib/intel64/libmkl_blas95_ilp64.a -L${MKLROOT}/lib/intel64 -Wl,--no-as-needed -lmkl_gf_ilp64 -lmkl_gnu_thread -lmkl_core -lmkl_blacs_openmpi_ilp64 -lgomp -lpthread -lm -ldl
-``
+````
 
 This did not work. Alas.
 
