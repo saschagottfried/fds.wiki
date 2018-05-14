@@ -4,7 +4,7 @@
 
 
 
-- gfortran4.9
+- gfortran-4.9
 - gfortran-6
 - gfortran-7
 
