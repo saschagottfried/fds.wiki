@@ -5,8 +5,8 @@ Windows
 Ubuntu
 - Conda
 - Snap
-- APTPPA
-- Deb package
+- APT Repos (PPA)
+- .deb package
 
 CentOS
 - Conda
