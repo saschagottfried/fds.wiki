@@ -4,7 +4,7 @@ Windows
 
 Ubuntu
 - Conda
-- Snap
+- Snap [use in any distribution that supports snaps](https://gohugo.io/getting-started/installing/#snap-package)
 - APT Repos (PPA)
 - .deb package
 
