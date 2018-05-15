@@ -17,7 +17,7 @@ warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 ## Install `Open MPI` to support parallel execution with MPI and provide compiler wrappers used in `Makefile`.
 
 ```bash
-vagrant@debian-9:~$ sudo apt-get install libopenmpi-dev
+vagrant@debian-9:~$ sudo apt install libopenmpi-dev
 Reading package lists... Done
 Building dependency tree       
 Reading state information... Done
