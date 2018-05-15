@@ -151,7 +151,9 @@ STOP: FDS completed successfully (CHID: duct_flow)
 
 ## Notable Facts
 
-The order in which packages are installed is important for ease of use. If you first install explicitly `gfortran-7` and afterwards `libopenmpi-dev` the compiler wrapper `/usr/bin/mpifort` is not configured properly. This can be fixed easily but might be confusing for people going throught step-by-step tutorials.
+The order in which packages are installed is important for ease of use. If you first install explicitly `gfortran-6` and afterwards `libopenmpi-dev` the compiler wrapper `/usr/bin/mpifort` is not configured properly. This can be fixed easily but might be confusing for people going throught step-by-step tutorials.
+
+A misconfigured compiler wrapper `mpifort` requires the following command to build a release version of FDS.
 
 $ env OMPI_FC=gfortran-6 ./make_fds.sh
 
