@@ -1,5 +1,9 @@
 # Compile FDS with GNU Fortran & Open MPI on Debian Stretch (9.4)
 
+This tutorial was created in order to address an [issue with compiling FDS on a recent Debian installation](https://github.com/firemodels/fds/issues/6412). For ease of use the author recommends explicitly using a compiler toolchain available from official package repositories as much as possible. 
+
+> [Installing Intel MKL library from APT repo](https://software.intel.com/en-us/articles/installing-intel-free-libs-and-python-apt-repo) is not covered yet, but documented in detail by linked Intel docs. The author has tested this approach successfully on Ubuntu Linux 14.04.
+
 ## Debian ships with GCC 6.3
 
 ```bash
@@ -9,30 +13,6 @@ Copyright (C) 2016 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 ```
-
-## Install `gfortran-6` compiler.
-
-```bash
-vagrant@debian-9:~$ sudo apt-get install gfortran-6
-Reading package lists... Done
-Building dependency tree       
-Reading state information... Done
-The following additional packages will be installed:
-  libgfortran-6-dev libgfortran3
-...
-Setting up gfortran-6 (6.3.0-18+deb9u1) ...
-```
-
-## Verify `gfortran-6` installation:
-
-```bash
-vagrant@debian-9:~$ gfortran-6 --version
-GNU Fortran (Debian 6.3.0-18+deb9u1) 6.3.0 20170516
-Copyright (C) 2016 Free Software Foundation, Inc.
-This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-```
-
 
 ## Install `Open MPI` to support parallel execution with MPI and provide compiler wrappers used in `Makefile`.
 
@@ -55,12 +35,51 @@ Setting up openmpi-bin (2.0.2-2) ...
 update-alternatives: using /usr/bin/mpirun.openmpi to provide /usr/bin/mpirun (mpirun) in auto mode
 Processing triggers for libc-bin (2.24-11+deb9u3) ...
 ```
+
+## Install `gfortran` compiler.
+
+```bash
+vagrant@debian-9:~$ sudo apt install gfortran
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+The following additional packages will be installed:
+  gfortran-6 libgfortran-6-dev
+...
+Setting up gfortran-6 (6.3.0-18+deb9u1) ...
+Setting up gfortran (4:6.3.0-4) ...
+update-alternatives: using /usr/bin/gfortran to provide /usr/bin/f95 (f95) in auto mode
+update-alternatives: using /usr/bin/gfortran to provide /usr/bin/f77 (f77) in auto mode
+```
+
+## Verify `gfortran` installation:
+
+```bash
+vagrant@debian-9:~$ gfortran --version
+GNU Fortran (Debian 6.3.0-18+deb9u1) 6.3.0 20170516
+Copyright (C) 2016 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
+
+## Verify OMPI compiler wrapper
+
+```bash
+vagrant@debian-9:~$ mpifort --version
+GNU Fortran (Debian 6.3.0-18+deb9u1) 6.3.0 20170516
+Copyright (C) 2016 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+vagrant@debian-9:~$ mpifort --showme
+gfortran -I/usr/lib/x86_64-linux-gnu/openmpi/include -pthread -I/usr/lib/x86_64-linux-gnu/openmpi/lib -L/usr//lib -L/usr/lib/x86_64-linux-gnu/openmpi/lib -lmpi_usempif08 -lmpi_usempi_ignore_tkr -lmpi_mpifh -lmpi
+```
+
 ## Clone FDS repo from GitHub
 
+Get FDS source code
 
 `$ git clone https://github.com/firemodels/fds.git`
-
-
 
 ## Compile a release build from FDS sources
 
@@ -73,12 +92,9 @@ To build a release change into folder `fds_mpi_gnu_linux_64`.
 
 ```bash
 $ cd fds
-$ cd ./Build/fds_mpi_gnu_linux_64
-$ env OMPI_FC=gfortran-6 ./make_fds.sh
+$ cd Build/fds_mpi_gnu_linux_64
+$ ./make_fds.sh
 ```
-
-> Using `OMPI_FC` we explicitly override the Fortran compiler used by compiler wrapper `/usr/bin/mpifort`. There is another compiler wrapper `mpifort.openmpi` that works as expected. Fixing this smaller issue is left to readers.
-
 
 ## Run MPI application
 
@@ -133,6 +149,10 @@ $ env OMP_NUM_THREADS=1 mpirun ../../Build/mpi_gnu_linux_64/fds_mpi_gnu_linux_64
 STOP: FDS completed successfully (CHID: duct_flow)
 ```
 
+## Notable Facts
 
+The order in which packages are installed is important for ease of use. If you first install explicitly `gfortran-7` and afterwards `libopenmpi-dev` the compiler wrapper `/usr/bin/mpifort` is not configured properly. This can be fixed easily but might be confusing for people going throught step-by-step tutorials.
 
+$ env OMPI_FC=gfortran-6 ./make_fds.sh
 
+> Using `OMPI_FC` we explicitly override the Fortran compiler used by compiler wrapper `/usr/bin/mpifort`. There is another compiler wrapper `mpifort.openmpi` that works as expected. Fixing this smaller issue is left to readers.
