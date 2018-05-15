@@ -4,7 +4,7 @@ This tutorial was created in order to address an [issue with compiling FDS on a 
 
 > [Installing Intel MKL library from APT repo](https://software.intel.com/en-us/articles/installing-intel-free-libs-and-python-apt-repo) is not covered yet, but documented in detail by linked Intel docs. The author has tested this approach successfully on Ubuntu Linux 14.04.
 
-## Debian ships with GCC 6.3
+## Debian Stretch ships with GCC 6.3
 
 ```bash
 vagrant@debian-9:~$ gcc --version
