@@ -1,6 +1,6 @@
 # Compile FDS with GNU Fortran & Open MPI on Debian Stretch (9.4)
 
-This tutorial was created in order to address an [issue with compiling FDS on a recent Debian installation](https://github.com/firemodels/fds/issues/6412). For ease of use the author recommends explicitly using a compiler toolchain available from official package repositories as much as possible. 
+This tutorial was created in order to address an [issue with compiling FDS on a Debian Stretch installation](https://github.com/firemodels/fds/issues/6412). For ease of use the author recommends explicitly using a compiler toolchain available from official package repositories as much as possible. 
 
 > [Installing Intel MKL library from APT repo](https://software.intel.com/en-us/articles/installing-intel-free-libs-and-python-apt-repo) is not covered yet, but documented in detail by linked Intel docs. The author has tested this approach successfully on Ubuntu Linux 14.04.
 
