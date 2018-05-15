@@ -14,7 +14,7 @@ This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 ```
 
-## Install `Open MPI` to support parallel execution with MPI and provide compiler wrappers used in `Makefile`.
+## Install `Open MPI` to support parallel execution with MPI and provide compiler wrappers used in `Makefile`
 
 ```bash
 vagrant@debian-9:~$ sudo apt install libopenmpi-dev
@@ -36,7 +36,7 @@ update-alternatives: using /usr/bin/mpirun.openmpi to provide /usr/bin/mpirun (m
 Processing triggers for libc-bin (2.24-11+deb9u3) ...
 ```
 
-## Install `gfortran` compiler.
+## Install `gfortran` compiler
 
 ```bash
 vagrant@debian-9:~$ sudo apt install gfortran
@@ -52,7 +52,7 @@ update-alternatives: using /usr/bin/gfortran to provide /usr/bin/f95 (f95) in au
 update-alternatives: using /usr/bin/gfortran to provide /usr/bin/f77 (f77) in auto mode
 ```
 
-## Verify `gfortran` installation:
+## Verify `gfortran` installation
 
 ```bash
 vagrant@debian-9:~$ gfortran --version
