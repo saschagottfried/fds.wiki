@@ -66,16 +66,18 @@ Processing triggers for libc-bin (2.24-11+deb9u3) ...
 
 FDS `Makefile` contains two targets supporting builds with GNU Fortran & Open MPI 
 
-Targets - GNU/OpenMPI 
-
 - fds_mpi_gnu_linux_64 (Release)
 - fds_mpi_gnu_linux_64_db (Debug)
+
+To build a release change into folder `fds_mpi_gnu_linux_64`.
 
 ```bash
 $ cd fds
 $ cd ./Build/fds_mpi_gnu_linux_64
 $ env OMPI_FC=gfortran-6 ./make_fds.sh
 ```
+
+> Using `OMPI_FC` we explicitly override the Fortran compiler used by compiler wrapper `/usr/bin/mpifort`. There is another compiler wrapper `mpifort.openmpi` that works as expected. Fixing this smaller issue is left to readers.
 
 
 ## Run MPI application
