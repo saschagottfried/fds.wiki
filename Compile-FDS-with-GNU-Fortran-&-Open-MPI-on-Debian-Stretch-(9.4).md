@@ -85,14 +85,14 @@ Get FDS source code
 
 FDS `Makefile` contains two targets supporting builds with GNU Fortran & Open MPI 
 
-- fds_mpi_gnu_linux_64 (Release)
-- fds_mpi_gnu_linux_64_db (Debug)
+- mpi_gnu_linux_64 (Release)
+- mpi_gnu_linux_64_db (Debug)
 
-To build a release change into folder `fds_mpi_gnu_linux_64`.
+To build a release change into folder `mpi_gnu_linux_64`.
 
 ```bash
 $ cd fds
-$ cd Build/fds_mpi_gnu_linux_64
+$ cd Build/mpi_gnu_linux_64
 $ ./make_fds.sh
 ```
 
