@@ -2,11 +2,8 @@
 
 ## Supported FOSS compilers
 
-
-
-- gfortran-4.9
-- gfortran-6
-- gfortran-7
+- gfortran-6.3 
+- gfortran-7.2
 
 
 ## Compiler Support for the Fortran 2008 Standard
