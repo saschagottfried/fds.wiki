@@ -75,9 +75,13 @@ vagrant@debian-9:~$ mpifort --showme
 gfortran -I/usr/lib/x86_64-linux-gnu/openmpi/include -pthread -I/usr/lib/x86_64-linux-gnu/openmpi/lib -L/usr//lib -L/usr/lib/x86_64-linux-gnu/openmpi/lib -lmpi_usempif08 -lmpi_usempi_ignore_tkr -lmpi_mpifh -lmpi
 ```
 
-## Clone FDS repo from GitHub
+## Get FDS source code from GitHub
 
-Get FDS source code
+Get a specific release
+
+`$ git clone --branch FDS6.6.0 https://github.com/firemodels/fds.git`
+
+Get current master branch
 
 `$ git clone https://github.com/firemodels/fds.git`
 
@@ -101,7 +105,8 @@ $ ./make_fds.sh
 Create a new working directory and change current working directory. Adjust paths to your particular file system layout.
 
 ```bash
-$ env OMP_NUM_THREADS=1 mpirun ../../Build/mpi_gnu_linux_64/fds_mpi_gnu_linux_64 ../../Verification/Pressure_Solver/duct_flow.fds
+$ export OMP_NUM_THREADS=1
+$ mpirun ../../Build/mpi_gnu_linux_64/fds_mpi_gnu_linux_64 ../../Verification/Pressure_Solver/duct_flow.fds
 
  Fire Dynamics Simulator
 
