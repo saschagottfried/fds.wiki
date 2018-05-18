@@ -30,7 +30,11 @@ not supported
 - 2.0
 
 
+## Toolchain updates
 
+The binutils and GCC packages are rarely updated in stable release updates. Newer versions of the toolchain packages can be found in PPAs instead.
+
+- [Toolchain updates](https://wiki.ubuntu.com/ToolChain#Toolchain_Updates)
 
 
 ## Supported systems 
