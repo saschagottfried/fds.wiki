@@ -32,8 +32,10 @@ Sabalcore Computing
 
 > Either just repeat your whole installation procedure or use debugging techniques (like enabling verbose output) for OpenMPI to print out what is going on "behind the scenes" when things work or fail. I just completed a similar journey using Intel MPI where you can control verbose output using I_MPI_DEBUG and I_MPI_HYDRA_DEBUG. Find out how to do similar things (increase log levels) with OpenMPI.
 
+From my OMPI cheat sheet 
+
 ````bash
-From my OMPI cheat sheet
+# options for mpirun/mpiexec
 -- report-bindings
 -- report-allocation
 -- display-map
