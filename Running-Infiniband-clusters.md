@@ -1,5 +1,3 @@
-# Running Infiniband clusters
-
 This page is concerned with installation and maintenance issues related to multi-node clusters
 
 ## OpenMPI and Infiniband
