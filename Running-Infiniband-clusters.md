@@ -32,21 +32,22 @@ Sabalcore Computing
 
 > Either just repeat your whole installation procedure or use debugging techniques (like enabling verbose output) for OpenMPI to print out what is going on "behind the scenes" when things work or fail. I just completed a similar journey using Intel MPI where you can control verbose output using I_MPI_DEBUG and I_MPI_HYDRA_DEBUG. Find out how to do similar things (increase log levels) with OpenMPI.
 
-> From my OMPI cheat sheet
-> -- report-bindings
-> -- report-allocation
-> -- display-map
-> -- verbose
+````bash
+From my OMPI cheat sheet
+-- report-bindings
+-- report-allocation
+-- display-map
+-- verbose
+````
 
-
-> I just found some very helpful pages to follow
+Some very helpful pages to follow
 
 - [Compile and Install Mellanox device driver and verify driver ](http://ask.xmodulo.com/install-device-driver-mellanox-ethernet-card-linux.html) (verify dkms package is used to update/recompile source drivers when kernels are updated)
 -  [Compile and Install OpenMPI - verify support for OpenIB with ompi_info](https://www.ibm.com/developerworks/community/wikis/home?lang=en#!/wiki/IBM%20Platform%20HPC%20Wiki/page/Use%20Intel%20MPI%20benchmarks)
 - [Use Intel MPI Benchmark to run several test cases using several networking fabrics (openib, tcp)](https://www.ibm.com/developerworks/community/wikis/home?lang=en#!/wiki/IBM%20Platform%20HPC%20Wiki/page/Use%20Intel%20MPI%20benchmarks)
 
 
-Vendor References
+Official Vendor References
 - [Mellanox OFED for LinuxRelease Notes](https://www.mellanox.com/related-docs/prod_software/Mellanox_OFED_Linux_Release_Notes_4_3-1_0_1_0.pdf)
 - [OpenMPI FAQ - Default build options](https://www.open-mpi.org/faq/?category=building#default-build)
 - [OpenMPI FAQ - Shared memory](https://www.open-mpi.org/faq/?category=sm#what-is-vader)
