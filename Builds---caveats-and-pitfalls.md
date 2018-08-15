@@ -11,7 +11,7 @@ Install software dependencies
 $ sudo apt-get install build-essential libopenmpi-dev openmpi-bin gfortran 
 ```
 
-Open MPI compiler wrapper for version 1.6.X is `mpif90.openmpi` - different to `mpifort` in more recent versions.
+Open MPI 1.6.5 ships with compiler wrapper [`mpif90.openmpi`](http://manpages.ubuntu.com/manpages/trusty/man1/mpif90.openmpi.1.html) - different to [`mpifort`](http://manpages.ubuntu.com/manpages/xenial/man1/mpif90.openmpi.1.html) in more recent versions.
 
 ```bash
 $ mpif90.openmpi --show:me
