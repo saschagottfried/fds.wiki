@@ -4,12 +4,39 @@
 
 The assumption was to build sources with distribution packages. 
 
-- install software dependencies
+Install software dependencies
 - https://packages.ubuntu.com/trusty/openmpi-bin
 
 ```bash
 $ sudo apt-get install libopenmpi-dev openmpi-bin gfortran 
 ```
 
-Adjusted `makefile` to use Open MPI compiler wrapper `mpif90.openmpi`.
+Open MPI compiler wrapper for version 1.6.X is `mpif90.openmpi` - different to `mpifort` in more recent versions.
+
+```bash
+$ mpif90.openmpi --show:me
+gfortran -I/usr/lib/openmpi/include -pthread -I/usr/lib/openmpi/lib -L/usr//lib -L/usr/lib/openmpi/lib -lmpi_f90 -lmpi_f
+77 -lmpi -ldl -lhwloc
+```
+
+Adjusted FDS `makefile` to use Open MPI compiler wrapper `mpif90.openmpi`.
+
+> mpi_gnu_linux_64 : FCOMPL = mpif90.openmpi
+
 This resulted in a compilation error in `func.f90` file. 
+
+```bash
+mpif90.openmpi -c -m64 -O2 -std=f2008 -fall-intrinsics -cpp -DGITHASH_PP=\"-\" -DGITDATE_PP=\""\"" -DBUILDDATE_PP=\""Aug
+ 15, 2018  07:57:58\"" -DCOMPVER_PP=\"\"  -fopenmp ../../Source/func.f90
+../../Source/func.f90:3373.14:
+
+CHARACTER(LEN=MPI_MAX_LIBRARY_VERSION_STRING) :: MPILIBVERSION
+              1
+Error: GNU Extension: Symbol 'mpi_max_library_version_string' is used before it is typed at (1)
+../../Source/func.f90:3389.42:
+
+CALL MPI_GET_LIBRARY_VERSION(MPILIBVERSION,MPILIBLENGTH,IERR)
+                                          1
+Error: Symbol 'mpilibversion' at (1) has no IMPLICIT type
+make: *** [func.o] Error 1
+```
