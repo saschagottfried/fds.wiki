@@ -1,6 +1,6 @@
 # What did not work and why?
 
-## Build FDS on Trusty with GNU 4.8.4 and Open MPI 1.6.X
+## Build FDS on Trusty with GNU 4.8.4 and Open MPI 1.6.5
 
 The assumption was to build sources with distribution packages. 
 
@@ -8,7 +8,7 @@ Install software dependencies
 - https://packages.ubuntu.com/trusty/openmpi-bin
 
 ```bash
-$ sudo apt-get install libopenmpi-dev openmpi-bin gfortran 
+$ sudo apt-get install build-essential libopenmpi-dev openmpi-bin gfortran 
 ```
 
 Open MPI compiler wrapper for version 1.6.X is `mpif90.openmpi` - different to `mpifort` in more recent versions.
@@ -40,3 +40,5 @@ CALL MPI_GET_LIBRARY_VERSION(MPILIBVERSION,MPILIBLENGTH,IERR)
 Error: Symbol 'mpilibversion' at (1) has no IMPLICIT type
 make: *** [func.o] Error 1
 ```
+
+Updating GCC/GFortran to 4.8.5 using [Ubuntu Toolchain PPA for updates from release branches](https://wiki.ubuntu.com/ToolChain#Distribution_Packages) did not work as expected.
