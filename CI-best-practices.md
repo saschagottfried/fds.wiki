@@ -6,6 +6,6 @@
 
 # Continuous integrations - service providers
 
-- [Travis CI]
-- [Circle CI]
-- [AppVeyor]
+- [Travis CI - mature provider -supports Ubuntu (Trusty, Precise) and Mac OS X](https://travis-ci.org/)
+- [Circle CI 2.0 - Linux, iOS, Android](https://circleci.com/docs/)
+- [AppVeyor - supports Windows and recently even Linux (Ubuntu 16.04) builds](https://www.scivision.co/appveyor-ci-windows-linux/)
