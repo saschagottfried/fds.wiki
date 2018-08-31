@@ -1,8 +1,6 @@
-# What did not work and why?
+# Build FDS on Ubuntu 14.04 (Trusty) with GNU 4.8.4 and Open MPI 1.6.5
 
-## Build FDS on Trusty with GNU 4.8.4 and Open MPI 1.6.5
-
-The assumption was to build sources with distribution packages. 
+The assumption was to build FDS sources with Ubuntu Trusty (14.04) distribution packages. The build environment was running on a Vagrant Hyper-V host machine.
 
 Install software dependencies
 - https://packages.ubuntu.com/trusty/openmpi-bin
