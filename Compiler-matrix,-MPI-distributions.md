@@ -17,14 +17,14 @@ I could not find a difference in docs about support of Fortran 2008 standard bet
 
 ## Open MPI
 
-possible versions 
+**Releases**
 
-current
-- 3.1
+current stable release
+- [3.1](https://www.open-mpi.org//software/ompi/v3.1/)
 
-supported
-- 3.0
-- 2.1
+still supported
+- [3.0](https://www.open-mpi.org//software/ompi/v3.0/)
+- [2.1](https://www.open-mpi.org//software/ompi/v2.1/)
 
 not supported
 - 2.0
