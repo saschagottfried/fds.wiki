@@ -10,6 +10,7 @@
 - gfortran-7.3
 - gfortran-8.1
 
+> A good introduction to [GCC optimization and use of `CFLAGS` and `CXXFLAGS`](https://wiki.gentoo.org/wiki/GCC_optimization) is provided by Gentoo Linux Wiki.
 
 ## Compiler Support for the Fortran 2008 Standard
 
