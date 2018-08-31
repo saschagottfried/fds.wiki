@@ -6,6 +6,8 @@ This tutorial was created in order to address an [issue with compiling FDS on a 
 
 ## Debian Stretch ships with GCC 6.3
 
+- [Details of package `gcc` in Debian Stretch](https://packages.debian.org/en/stretch/gcc)
+
 ```bash
 vagrant@debian-9:~$ gcc --version
 gcc (Debian 6.3.0-18+deb9u1) 6.3.0 20170516
@@ -15,6 +17,8 @@ warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 ```
 
 ## Install `Open MPI` to support parallel execution with MPI and provide compiler wrappers used in `Makefile`
+
+- [Details of package `libopenmpi-dev` in Debian Stretch](https://packages.debian.org/en/stretch/libopenmpi-dev)
 
 ```bash
 vagrant@debian-9:~$ sudo apt install libopenmpi-dev
@@ -37,6 +41,8 @@ Processing triggers for libc-bin (2.24-11+deb9u3) ...
 ```
 
 ## Install `gfortran` compiler
+
+- [Details of package `gfortran` in Debian Stretch](https://packages.debian.org/en/stretch/gfortran)
 
 ```bash
 vagrant@debian-9:~$ sudo apt install gfortran
