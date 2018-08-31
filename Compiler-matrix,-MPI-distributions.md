@@ -18,8 +18,8 @@
 
 I could not find a difference in docs about support of Fortran 2008 standard between gfortran-6 and gfortran-7.
 
-- [gfortran-7 Fortran 2008 status](https://gcc.gnu.org/onlinedocs/gcc-6.3.0/gfortran/Fortran-2008-status.html#Fortran-2008-status)
-- [gfortran-6 Fortran 2008 status](https://gcc.gnu.org/onlinedocs/gcc-7.3.0/gfortran/Fortran-2008-status.html#Fortran-2008-status)
+- [gfortran-7 Fortran 2008 status](https://gcc.gnu.org/onlinedocs/gcc-7.3.0/gfortran/Fortran-2008-status.html#Fortran-2008-status)
+- [gfortran-6 Fortran 2008 status](https://gcc.gnu.org/onlinedocs/gcc-6.3.0/gfortran/Fortran-2008-status.html#Fortran-2008-status)
 
 ## Open MPI
 
