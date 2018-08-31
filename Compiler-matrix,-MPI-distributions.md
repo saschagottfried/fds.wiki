@@ -1,9 +1,14 @@
+## Commercial compilers
 
+- Intel Parallel Studio 2018
+- Intel Parallel Studio 2019
 
 ## Supported FOSS compilers
 
 - gfortran-6.3 
 - gfortran-7.2
+- gfortran-7.3
+- gfortran-8.1
 
 
 ## Compiler Support for the Fortran 2008 Standard
