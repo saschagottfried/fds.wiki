@@ -8,7 +8,7 @@ First let's review what the official docs say about this feature.
 than one process to a single processor.
 
 
-## Controlling output
+## Controlling verbose output
 
 Excerpt from docs
 
